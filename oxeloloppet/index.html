@@ -73,6 +73,9 @@ details p{padding:0 0 18px}
 .led li{aspect-ratio:1.08;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:var(--djup);border-radius:3px;font-weight:900;font-stretch:115%;font-size:clamp(17px,2vw,25px);line-height:1}
 .led small{margin-top:4px;font-size:13px;font-weight:600;font-stretch:90%}
 .led .paus{background:none;border:2px dashed #fff;color:#fff;font-size:14px}.led .nasta{background:var(--gul)}
+.led li{padding:0}.led button{all:unset;box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:3px;cursor:pointer}.led button:focus-visible{outline:3px solid var(--gul);outline-offset:3px}
+.led .tom{background:#f3b5b0}.led li:has([aria-pressed=true]){background:var(--djup);color:#fff}
+.aret{min-height:150px;margin-top:24px;padding:22px 24px;background:var(--djup);border-radius:3px}.aret h3{font-size:clamp(22px,2.6vw,30px)}.aret dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:12px 0 0}.aret dt{font-weight:600}.aret dd{margin:0;font-weight:800}.aret p{margin-top:10px}
 .minnen{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:44px 40px;margin-top:52px}
 .minnen article{grid-column:span 2}.minnen .stor{grid-column:span 3}
 .minnen b{display:block;margin-bottom:10px;font-size:clamp(34px,4.4vw,54px);font-weight:900;font-stretch:125%;letter-spacing:-.03em;line-height:1}
@@ -88,7 +91,7 @@ footer>div{display:flex;align-items:center;gap:14px}footer img{width:60px;height
 @media(max-width:860px){.bana>div,.dag,.med>div{grid-template-columns:minmax(0,1fr)}.led{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.minnen article,.minnen .stor{grid-column:span 3}}
 @media(max-width:640px){.scen{grid-template-columns:minmax(0,1fr);padding-bottom:150px}.lapp{width:min(86%,330px);margin-top:8px}nav{gap:0 10px;font-size:14px}
 .dist article{grid-template-columns:minmax(0,1fr)}.dist article>div:last-child{grid-column:1}.stapel{height:26px}.stapel::before{inset:11px 8px}.minnen article,.minnen .stor{grid-column:1/-1}
-.karta text{font-size:38px}.toppar{font-size:13px}.stifa li{grid-template-columns:minmax(0,1fr) 40px}.stifa span{grid-column:1/-1}.stifa i{height:18px}}
+.karta text{font-size:38px}.toppar{font-size:13px}.led .paus{font-size:12px;font-stretch:90%}.stifa li{grid-template-columns:minmax(0,1fr) 40px}.stifa span{grid-column:1/-1}.stifa i{height:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -167,18 +170,22 @@ footer>div{display:flex;align-items:center;gap:14px}footer img{width:60px;height
 </div></div></section>
 
 <section class="b hist" id="historien"><h2>39 lopp och ett uppehåll</h2>
-<p>Från 1980 till 2017 sprangs loppet varje år. Det är äldre än SLK Oxelösund, som bildades 1984.</p>
+<p>Från 1980 till 2017 sprangs loppet varje år. Tryck på en nummerlapp och se vad vi vet om året.</p>
 <ol class="led" id="led" aria-label="Alla upplagor av Oxelöloppet"></ol>
+<div class="aret" id="aret" aria-live="polite"></div>
 <div class="minnen">
-<article class="stor"><b>30.37</b><h3>2009: ett halvt steg</h3><p>Duncan Kiptanui och Japhet Kipkorir från Kenya spurtade sida vid sida efter en mil. De fick samma tid, men Kiptanui var ett halvt steg före.</p></article>
-<article class="stor"><b>37.09</b><h3>2009: vinnaren som fick lift</h3><p>Susanna Damm sprang vilse på uppvärmningen och fick lifta tillbaka till starten. Sedan vann hon damklassen med över två minuter, före hemmalöparen Anne Martikainen.</p></article>
-<article><b>1 000+</b><h3>När det lottades ut en bil</h3><p>Under storhetstiden hade loppet över tusen deltagare. Vilket år det var vet vi inte än. 2009 var de 750.</p></article>
-<article><b>6,8 km</b><h3>2014: ny bana</h3><p>Till 35-årsjubileet fick loppet en helt ny sträckning, runt Femöre. 2027 är tvåvarvsbanan tillbaka. Även 2009 var slingan fem kilometer, och eliten tog två varv.</p></article>
-<article><b>2019</b><h3>Tillbaka efter ett år</h3><p>2018 saknades folk som kunde driva loppet. Året därpå var det igång igen, och Andreas Jansson vann herrklassen före lillebror Linus.</p></article>
+<article class="stor"><b>28.43</b><h3>Banrekordet på milen</h3><p>Så löd herrarnas banrekord 2002. Damernas var 33.34. Vilka som satte dem vet vi inte än.</p></article>
+<article class="stor"><b>1 000+</b><h3>80-talets folkfest</h3><p>På 80-talet kom över tusen löpare till start. Under storhetstiden lottades det till och med ut en bil.</p></article>
+<article><b>2005</b><h3>Från lördag till fredagskväll</h3><p>I 25 år sprangs loppet på lördagar. När folk sa att de inte hade tid flyttades det till fredag kväll, och fler kom till start.</p></article>
+<article><b>30.37</b><h3>2009: ett halvt steg</h3><p>Duncan Kiptanui och Japhet Kipkorir från Kenya fick samma tid efter en mil. Kiptanui var ett halvt steg före.</p></article>
+<article><b>37.09</b><h3>2009: vinnaren som fick lift</h3><p>Susanna Damm sprang vilse på uppvärmningen och fick lifta till starten. Sedan vann hon, precis som 2004.</p></article>
+<article><b>33.35</b><h3>2012: äntligen en SLK-seger</h3><p>Marcus Carlsson blev den första SLK-löparen att vinna loppet. Året därpå vann Andreas Jansson, som också är från Oxelösund.</p></article>
+<article><b>6,8 km</b><h3>2014: ut på Femöre</h3><p>Milen byttes mot skogsvägar och hamn. Banan skulle bara användas ett år, men löparna gillade den och den blev kvar.</p></article>
+<article><b>2 varv</b><h3>2027: den gamla banan</h3><p>Nu är varvet tillbaka: Strandvägen, Stenviksvägen, bakom Ramdalens IP och över bron. Så gick banan redan 2001, men då var starten vid Järntorget.</p></article>
 </div></section>
 
 <section class="b med" id="var-med"><div>
-<div><h2>Nummer 40 behöver dig</h2><p style="margin-top:16px">Det var inte löparna som tog slut 2018, utan arrangörerna. Vill du hjälpa till en kväll, leda en del av loppet eller stötta som företag? Hör av dig till SLK.</p><a class="knapp" href="mailto:slk.triathlon@gmail.com?subject=Oxel%C3%B6loppet">Mejla SLK</a><p class="not" style="margin-top:12px">slk.triathlon@gmail.com</p><p style="margin-top:10px">slk.triathlon@gmail.com</p></div>
+<div><h2>Nummer 40 behöver dig</h2><p style="margin-top:16px">Det var inte löparna som tog slut 2018, utan arrangörerna. Vill du hjälpa till en kväll, leda en del av loppet eller stötta som företag? Hör av dig till SLK.</p><a class="knapp" href="mailto:slk.triathlon@gmail.com?subject=Oxel%C3%B6loppet">Mejla SLK</a><p style="margin-top:10px">slk.triathlon@gmail.com</p></div>
 <div><h3>Har du sprungit?</h3><p>Det mesta från 1980- och 90-talen saknas här. Vi letar efter resultatlistor, affischer, nummerlappar, foton och minnen. Vem vann första loppet? Vem vann bilen?</p></div>
 </div></section>
 </main>
@@ -187,9 +194,15 @@ footer>div{display:flex;align-items:center;gap:14px}footer img{width:60px;height
 <script>
 {
 const $=i=>document.getElementById(i)
-let nr=0,ut=''
-for(let y=1980;y<2020;y++)ut+=y==2018?'<li class="paus">Paus<small>2018</small></li>':`<li>${++nr}<small>${y}</small></li>`
+const AR={"1980": ["", "", "Det första Oxelöloppet. Vem som vann vet vi inte än.", ""], "2000": ["Simon Gutierrez, Hässelby", "Zeta Dageryd, Flemingsberg", "", "https://www.sn.se/nyheter/ovrigt/artikel/packat-och-klart-for-lopfesten-i-oxelosund/r0gwm70l"], "2001": ["", "", "42 lag var anmälda, och ett av dem kunde vinna en resecheck på 10 000 kronor. Vinnarna i loppet har vi inte hittat.", "https://www.sn.se/nyheter/ovrigt/artikel/packat-och-klart-for-lopfesten-i-oxelosund/r0gwm70l"], "2002": ["Mbusya Augustus, Kenya, 29.54", "Janet Ongera, Kenya, 33.59", "En stekhet lördag. Augustus var på besök hos kompisar och hade anmält sig själv.", "https://www.sn.se/nyheter/ovrigt/artikel/dubbelt-kenyanskt-i-topp/lzwq222l"], "2004": ["Rachid Ait Bensalem, Marocko", "Susanna Damm, Flemingsberg", "Jubileum: det 25:e loppet.", "https://www.sn.se/nyheter/ovrigt/artikel/damm-snabb-dam-i-oxeloloppet/l7n4g50j"], "2005": ["Patrick Koech, Kenya", "", "Loppet flyttade från lördag till fredagskväll, och rullstolsloppet blev en officiell klass.", "https://www.sn.se/nyheter/ovrigt/artikel/oxeloloppet-blir-kvallsnoje/jvyx481j"], "2006": ["Elia Mbogo, Kenya", "Linda Ström, Hässelby", "Publiken fick tävla i att heja bäst. Priset var en restaurangmiddag.", "https://www.sn.se/nyheter/ovrigt/artikel/oberg-sprang-snabbt-i-oxeloloppet/l7nnv7xj"], "2007": ["Rachid Benjira, Hässelby, 32.18", "Isabella Andersson, Oskarshamn", "Tvåan och trean var bara en sekund efter Benjira.", "https://www.sn.se/nyheter/ovrigt/artikel/oxeloloppets-herrsegraretog-hjalp-av-publiken/r1goodpr"], "2008": ["Patrick Koech, Kenya", "", "Omkring 600 deltagare. Att Koech vann är inte helt säkert.", "https://www.sn.se/nyheter/lopning/artikel/sandstrom-spurtade-sig-till-seger-i-oxeloloppet/rm2nk71l"], "2009": ["Duncan Kiptanui, Kenya, 30.37", "Susanna Damm, Huddinge, 37.09", "Det 30:e loppet, med 750 deltagare.", "https://www.sn.se/nyheter/lopning/artikel/sandstrom-spurtade-sig-till-seger-i-oxeloloppet/rm2nk71l"], "2011": ["Linus Nilsson, Enhörna", "Johanna Carlsten, Västerås", "480 löpare sprang i regn och blåst.", "https://www.sn.se/sport/artikel/enhornaseger-i-blott-oxelolopp/jnm465nl"], "2012": ["Marcus Carlsson, SLK Oxelösund, 33.35", "Sara Grenmark, Hässelby", "Första gången en SLK-löpare vann.", "https://www.sn.se/nyheter/lopning/artikel/historisk-segrare-i-oxeloloppet/r5xg05gl"], "2013": ["Andreas Jansson, Hässelby, 31.37", "Marie Sandberg, Sköldinge, 38.27", "Oxelösundssonen Jansson var 17 år.", "https://www.sn.se/nyheter/lopning/artikel/bildspel-jansson-etta-i-oxeloloppet/lz6x30gj"], "2014": ["Ludwig Fleetwood, SLK Oxelösund, 22.24", "Hanna Windestam, Oxelösund", "Det 35:e loppet, och det första på 6,8 km över Femöre.", "https://www.sn.se/sport/lopning/artikel/forvanad-att-jag-kunde-springa-sa-pass-snabbt/j83mvdqr"], "2015": ["Ludwig Fleetwood, SLK Oxelösund", "Hanna Windestam, Oxelösund", "Oxelöloppet blev en del av en folkfest med SM i kanotmaraton, Arkö Runt och konsert på Jogersö.", "https://www.sn.se/sport/lopning/artikel/bildextra-oxelosund-glanste-i-loppets-topp/jd7dzz0j"], "2016": ["Henrik Anängen, Nyköpings OK, 24.30", "Hanna Windestam, Oxelösund, 26.27", "Backen på Femöre avgjorde. 100 löpare i elitklasserna.", "https://www.sn.se/sport/lopning/artikel/henriks-segerryck-i-jattebacken/jodvpogr"], "2017": ["Andreas Jansson, Hässelby, 21.34", "Hanna Windestam, Oxelösund, 26.30", "Windestams fjärde raka seger, och Janssons tid är den snabbaste vi har hittat på 6,8 km.", "https://www.sn.se/sport/ovrigt/artikel/rekordslakt-och-vana-vinnare-pa-oxeloloppet/r0ov8vqr"], "2019": ["Andreas Jansson, Hässelby", "", "Tillbaka efter ett års uppehåll. Lillebror Linus Jansson blev tvåa.", "https://www.sn.se/sport/lopning/artikel/andreas-jansson-vinnare-i-oxeloloppet/r9xqp1xr"]}
+let ut='',nr=0
+for(let y=1980;y<2020;y++)ut+=y==2018?'<li class="paus">Paus<small>2018</small></li>':`<li${AR[y]&&y>1980?'':' class="tom"'}><button type="button" data-y="${y}" data-n="${++nr}" aria-pressed="false">${nr}<small>${y}</small></button></li>`
 $('led').innerHTML=ut+'<li class="nasta">40<small>Nästa</small></li>'
+const aret=b=>{const y=b.dataset.y,[h,d,t,u]=AR[y]||['','','Det här året saknar vi uppgifter om.',''],luck=!(h&&d)
+document.querySelectorAll('#led button').forEach(x=>x.setAttribute('aria-pressed',x==b))
+$('aret').innerHTML=`<h3>${y}: lopp nummer ${b.dataset.n}</h3>`+(h||d?`<dl>${h?`<dt>Herrar</dt><dd>${h}</dd>`:''}${d?`<dt>Damer</dt><dd>${d}</dd>`:''}</dl>`:'')+(t?`<p>${t}</p>`:'')+(luck?`<p>Var du med${h||d?', och vet vem som vann de andra klasserna':''}? <a href="mailto:slk.triathlon@gmail.com?subject=Oxel%C3%B6loppet%20${y}">Mejla oss</a>.</p>`:'')+(u?`<p><a href="${u}">Läs mer hos SN</a></p>`:'')}
+$('led').onclick=e=>{const b=e.target.closest('button');if(b)aret(b)}
+aret(document.querySelector('[data-y="2017"]'))
 const rutt=$('rutt'),L=rutt.getTotalLength(),KM=5
 let g=''
 for(let k=.5;k<12;k++){const a=rutt.getPointAtLength(L*k/12-4),b=rutt.getPointAtLength(L*k/12+4);g+=`<path d="M-4-6L4 0L-4 6" transform="translate(${b.x} ${b.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})" fill="none" stroke="#fff" stroke-width="3.5"/>`}
