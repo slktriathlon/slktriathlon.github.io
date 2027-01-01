@@ -19,8 +19,20 @@ a{color:#0a2428}a:hover{color:#c23c08}
 a:focus-visible{outline:3px solid #ff6a2b;outline-offset:3px}
 h1,h2,h3,.tal{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;line-height:1}
 .djup{background-image:url(bilder/djupkurvor.png);background-size:cover;background-position:center}
-.banor{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
-@media (max-width:640px){.banor{grid-template-columns:minmax(0,1fr)}}
+.gren{text-decoration:none;transition:filter .15s}.gren:hover{filter:brightness(1.18)}
+.tva{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#bana{box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:16px clamp(16px,4vw,48px);background:linear-gradient(rgba(10,36,40,.86),rgba(10,36,40,.86)),url(bilder/djupkurvor.png) center/cover #0a2428;color:#fff;font:18px/1.45 Barlow,Arial,sans-serif;overflow:auto}
+#bana[open]{display:flex;flex-direction:column;align-items:center}
+#bana>div{width:min(100%,max(280px,100vh - 270px));width:min(100%,max(280px,100dvh - 270px));margin:auto}
+#bana img{display:block;width:100%;height:auto;aspect-ratio:1;background:#fbfcfa}
+#bana header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#bana h2{margin:0;font-size:44px}
+#bana button{border:0;font:700 16px Barlow,Arial,sans-serif;cursor:pointer}
+#bana .stang{width:48px;height:48px;margin-right:-12px;background:none;color:#fff;font-size:34px;line-height:1}
+#bana nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px 6px 0}
+#bana nav button{min-height:48px;padding:0;font-size:clamp(12px,3.5vw,16px);color:#fff;background:#23474b;transform:skewX(-14deg)}
+#bana nav button[aria-current=true]{background:#ff6a2b;color:#0a2428}
+#bana p{min-height:3em;margin:12px 0 0}#bana small a{color:#b9cfcc}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -56,49 +68,30 @@ html{scroll-behavior:smooth}
 <section id="onsdagar" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: clamp(52px, 7vw, 100px) clamp(20px, 5vw, 64px)">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px 72px; align-items: end">
 <h2 style="margin: 0; font-size: clamp(52px, 7vw, 96px)">Onsdag<br>klockan 18</h2>
-<p style="margin: 0; max-width: 520px">Vi kör triathlon och swimrun. I triathlon startar alla samtidigt, oavsett distans. Du behöver ingen nummerlapp, vi håller reda på dig med namn och tar din tid i varje gren.</p>
+<p style="margin: 0; max-width: 520px">Vi kör triathlon och swimrun. I triathlon startar alla samtidigt, oavsett distans. Du behöver ingen nummerlapp, vi håller reda på dig med namn och tar din tid i varje gren. <strong>Tryck på en gren för att se banan.</strong></p>
 </div>
 
 <div style="margin-top: clamp(36px, 5vw, 60px); display: flex; flex-direction: column; gap: 32px">
 <div>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px"><h3 style="margin: 0; font-size: 38px">Supersprint</h3><span>Ett varv: 375 m sim, 10 km cykel, 2,5 km löp</span></div>
 <div style="margin: 12px 8px 0; width: calc(50% - 10px); min-width: 250px; display: grid; grid-template-columns: 1.2fr 1.8fr 1.2fr; gap: 5px; font-weight: 700; transform: skewX(-14deg)">
-<div style="background: #2b6f6c; color: #ffffff; padding: 18px 12px">Sim</div>
-<div style="background: #0a2428; color: #ffffff; padding: 18px 12px">Cykel</div>
-<div style="background: #ff6a2b; padding: 18px 12px">Löp</div>
+<a class="gren" data-bana="sim" href="bilder/bana-sim.svg" style="background: #2b6f6c; color: #ffffff; padding: 18px 12px">Sim</a>
+<a class="gren" data-bana="cykel" href="bilder/bana-cykel.svg" style="background: #0a2428; color: #ffffff; padding: 18px 12px">Cykel</a>
+<a class="gren" data-bana="lop" href="bilder/bana-lop.svg" style="background: #ff6a2b; color: #0a2428; padding: 18px 12px">Löp</a>
 </div>
 </div>
 <div>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px"><h3 style="margin: 0; font-size: 38px">Sprint</h3><span>Två varv: 750 m sim, 20 km cykel, 5 km löp</span></div>
 <div style="margin: 12px 8px 0; display: grid; grid-template-columns: 1.2fr 1.2fr 1.8fr 1.8fr 1.2fr 1.2fr; gap: 5px; font-weight: 700; transform: skewX(-14deg)">
-<div style="background: #2b6f6c; color: #ffffff; padding: 18px 0 18px 8px">Sim</div>
-<div style="background: #2b6f6c"></div>
-<div style="background: #0a2428; color: #ffffff; padding: 18px 0 18px 12px">Cykel</div>
-<div style="background: #0a2428"></div>
-<div style="background: #ff6a2b; padding: 18px 0 18px 8px">Löp</div>
-<div style="background: #ff6a2b"></div>
+<a class="gren tva" data-bana="sim" href="bilder/bana-sim.svg" style="color: #ffffff"><span style="background: #2b6f6c; padding: 18px 0 18px 8px">Sim</span><span style="background: #2b6f6c"></span></a>
+<a class="gren tva" data-bana="cykel" href="bilder/bana-cykel.svg" style="color: #ffffff"><span style="background: #0a2428; padding: 18px 0 18px 12px">Cykel</span><span style="background: #0a2428"></span></a>
+<a class="gren tva" data-bana="lop" href="bilder/bana-lop.svg" style="color: #0a2428"><span style="background: #ff6a2b; padding: 18px 0 18px 8px">Löp</span><span style="background: #ff6a2b"></span></a>
 </div>
 </div>
 <div>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px"><h3 style="margin: 0; font-size: 38px">Swimrun</h3><span>Jogersö Extreme: ett varv, cirka 7 km</span></div>
-<div style="margin: 12px 8px 0; background: #2b6f6c; color: #ffffff; padding: 18px 12px; font-weight: 700; transform: skewX(-14deg)">Sim och löp om vartannat</div>
+<a class="gren" data-bana="swimrun" href="bilder/bana-swimrun.svg" style="display: block; margin: 12px 8px 0; background: #2b6f6c; color: #ffffff; padding: 18px 12px; font-weight: 700; transform: skewX(-14deg)">Sim och löp om vartannat</a>
 </div>
-</div>
-
-<div id="banor" style="margin-top: clamp(44px, 6vw, 72px)">
-<h3 style="margin: 0; font-size: clamp(38px, 5vw, 56px)">Banorna</h3>
-<p style="margin: 10px 0 0; max-width: 620px">Grönt är sim, mörkt är cykel och orange är löp. Den vita ringen är växlingen, och den prickade linjen är vägen dit från vattnet. Sprint kör samma triathlonbana två varv.</p>
-<div class="banor">
-<figure style="margin: 0"><img loading="lazy" src="bilder/bana-sim-lop.svg" width="600" height="600" alt="Karta över simbanan i viken och löpslingan runt västra Jogersö" style="display: block; width: 100%; height: auto">
-<figcaption style="margin-top: 12px"><span style="display: block; font-weight: 700; font-size: 20px">Sim och löp</span>375 m sim och 2,5 km löp per varv.</figcaption></figure>
-<figure style="margin: 0"><img loading="lazy" src="bilder/bana-vaxling.svg" width="600" height="600" alt="Karta över växlingsområdet mellan gräsfältet och parkeringen, med vägarna in från simningen, ut och in med cykeln och ut på löpningen" style="display: block; width: 100%; height: auto">
-<figcaption style="margin-top: 12px"><span style="display: block; font-weight: 700; font-size: 20px">Växlingsområdet</span>På gräset intill minigolfen, cirka 200 m från stranden. Ta gärna med en liten plastback till dina saker.</figcaption></figure>
-<figure style="margin: 0"><img loading="lazy" src="bilder/bana-cykel.svg" width="600" height="600" alt="Karta över cykelbanan från Jogersö och vändpunkten norrut" style="display: block; width: 100%; height: auto">
-<figcaption style="margin-top: 12px"><span style="display: block; font-weight: 700; font-size: 20px">Cykel</span>10 km per varv, fram och tillbaka. Du vänder vid den mörka punkten.</figcaption></figure>
-<figure style="margin: 0"><img loading="lazy" src="bilder/bana-swimrun.svg" width="600" height="600" alt="Karta över swimrunbanan Jogersö Extreme, med omväxlande löpning och simning" style="display: block; width: 100%; height: auto">
-<figcaption style="margin-top: 12px"><span style="display: block; font-weight: 700; font-size: 20px">Jogersö Extreme</span>Swimrun, ett varv på cirka 7 km.</figcaption></figure>
-</div>
-<p style="margin: 16px 0 0; font-size: 15px">Kartdata © <a href="https://www.openstreetmap.org/copyright">OpenStreetMaps bidragsgivare</a>. Simbanan kan skilja lite från gång till gång.</p>
 </div>
 
 <div style="margin-top: clamp(36px, 5vw, 60px); display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px 48px">
@@ -193,5 +186,65 @@ html{scroll-behavior:smooth}
 <div style="max-width: 1152px; margin: 36px auto 0; font-size: 16px"><a href="https://perehall.github.io/tidtagen/" style="display: inline-block; padding: 8px 0; color: #ffffff">För tidtagare</a></div>
 </footer>
 </div>
+<dialog id="bana" aria-labelledby="bana-namn">
+<div>
+<header><h2 id="bana-namn"></h2><button class="stang" type="button" aria-label="Stäng">×</button></header>
+<img alt="" width="600" height="600">
+<nav aria-label="Banor"></nav>
+<p></p>
+<small><a href="https://www.openstreetmap.org/copyright">Kartdata © OpenStreetMaps bidragsgivare</a></small>
+</div>
+</dialog>
+<script>
+(function () {
+  // Ordningen här är ordningen på knapparna i kartvyn.
+  var banor = [
+    ['sim', 'Sim', '375 m per varv. Den prickade linjen är vägen till växlingen. Banan kan skilja lite från gång till gång.'],
+    ['vaxling', 'Växling', 'På gräset intill minigolfen, cirka 200 m från stranden. Ta gärna med en liten plastback till dina saker.'],
+    ['cykel', 'Cykel', '10 km per varv, fram och tillbaka. Du vänder vid den mörka punkten.'],
+    ['lop', 'Löp', '2,5 km per varv. Pilarna visar riktningen.'],
+    ['swimrun', 'Swimrun', 'Jogersö Extreme, ett varv på cirka 7 km. Grönt är sim och orange är löp.']
+  ];
+  var ruta = document.getElementById('bana'), bild = ruta.querySelector('img'), meny = ruta.querySelector('nav'), nu = 0, x0 = null;
+  if (!ruta.showModal) return; // äldre webbläsare följer länken till kartbilden
+  function visa(i) {
+    nu = (i + banor.length) % banor.length;
+    var b = banor[nu];
+    ruta.querySelector('h2').textContent = b[1];
+    ruta.querySelector('p').textContent = b[2];
+    bild.alt = 'Karta: ' + b[1];
+    bild.src = 'bilder/bana-' + b[0] + '.svg?' + Date.now(); // ny adress gör att linjen ritas upp igen
+    [].forEach.call(meny.children, function (k, n) { k.setAttribute('aria-current', n === nu); });
+    if (!ruta.open) { ruta.showModal(); document.documentElement.style.overflow = 'hidden'; }
+  }
+  banor.forEach(function (b, i) {
+    var k = document.createElement('button');
+    k.type = 'button'; k.textContent = b[1];
+    k.onclick = function () { visa(i); };
+    meny.appendChild(k);
+  });
+  function hitta(namn) { return banor.findIndex(function (b) { return b[0] === namn; }); }
+  document.querySelectorAll('[data-bana]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); visa(hitta(a.dataset.bana));
+    });
+  });
+  ruta.querySelector('.stang').onclick = function () { ruta.close(); };
+  ruta.addEventListener('click', function (e) { if (e.target === ruta) ruta.close(); });
+  ruta.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+  ruta.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') visa(nu + 1);
+    if (e.key === 'ArrowLeft') visa(nu - 1);
+  });
+  bild.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  bild.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var d = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(d) > 50) visa(nu + (d < 0 ? 1 : -1));
+  });
+  if (location.hash === '#banor') visa(0); // länken som redan kan vara delad
+})();
+</script>
 </body>
 </html>
