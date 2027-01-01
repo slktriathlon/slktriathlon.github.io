@@ -4,4 +4,4 @@ En enda sida, `index.html`, utan byggsteg eller beroenden. Bilder ligger i `bild
 
 - Resultatsidan ligger i `resultat/` och hämtar resultaten från klubbens kalkylark. Skriptets adress står i `resultat/config.js`. Skriptet självt och tidtagningsappen finns i projektet Tidtagen (perehall/tidtagen).
 - Ändra text direkt i `index.html`. Sidan uppdateras någon minut efter att ändringen är sparad.
-- Sidan är dold för sökmotorer. Ta bort raden med `noindex` när den ska lanseras.
+- Hemsidan syns i sökmotorer. Resultatsidan är dold med `noindex` i `resultat/index.html`. Spärra den inte i `robots.txt`, för då kan Google inte läsa `noindex`.
