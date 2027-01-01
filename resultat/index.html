@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Resultat – SLK Oxelösund</title>
+<meta name="description" content="Resultat, cupställning och rekord från SLK Oxelösunds träningstävlingar på Jogersö">
+<meta name="theme-color" content="#0a2428">
+<link rel="icon" href="../bilder/klubbmarke.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="results.css">
+</head>
+<body>
+<header class="top">
+  <a class="club" href="../"><img src="../bilder/klubbmarke.png" alt="" width="56" height="56"><span>SLK Oxelösund<small>Till hemsidan</small></span></a>
+  <h1>Träningstävlingar på Jogersö</h1>
+  <nav id="nav" aria-label="Sidor">
+    <a class="chip" data-view="race" href="#">Tävlingar</a>
+    <a class="chip" data-view="cup" href="#cup">Cupen</a>
+    <a class="chip" id="kmlink" data-view="champions" href="#km" hidden>KM</a>
+    <a class="chip" data-view="records" href="#rekord">Rekord</a>
+  </nav>
+</header>
+<main>
+  <p id="status" class="hint" role="status">Hämtar resultat...</p>
+  <div id="content"></div>
+</main>
+<script src="config.js"></script>
+<script src="results-logic.js"></script>
+<script src="results.js"></script>
+</body>
+</html>
