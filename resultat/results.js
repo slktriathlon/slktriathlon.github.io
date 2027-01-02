@@ -79,6 +79,7 @@ function recordsView(distance) {
     a.classList.add(distanceClass(d));
     return a;
   })),
+    el('p', 'note', 'Sim- och cykelbanan har varierat genom åren, så tiderna går inte att jämföra rakt av.'),
     head('Totalt'), table(['Plac', 'Namn', 'Totalt', 'Datum'], r.total.map((b, i) => [i + 1, b.name, b.time, shortDate(b.date)])));
   r.legs.filter(leg => leg.best.length).forEach(leg => box.append(head(leg.name),
     table(['Plac', 'Namn', 'Tid', 'Datum'], leg.best.map((b, i) => [i + 1, b.name, b.time + (b.withTransition ? ' *' : ''), shortDate(b.date)]))));

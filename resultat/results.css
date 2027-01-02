@@ -22,6 +22,7 @@ nav a.chip{border-color:#fff;background:none;color:#fff}
 a.chip.on{background:var(--acc);border-color:var(--acc);color:var(--deep)}
 a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .hint,.sub{font-size:15px}
+.note{max-width:620px;margin:16px 0 20px;padding:2px 0 2px 14px;border-left:4px solid var(--acc);font-size:16px}
 .podium{margin:14px 0}
 .pbar{border-radius:0;font-size:34px;padding-top:10px}
 .p1 .pbar{background:var(--acc);color:var(--deep)}.p2 .pbar{background:var(--sea);color:#fff}.p3 .pbar{background:var(--deep);color:#fff}
