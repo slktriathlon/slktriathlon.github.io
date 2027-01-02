@@ -48,6 +48,12 @@ h1,h2,h3,.tal{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;fon
 #cup{box-sizing:border-box;width:min(680px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);padding:0 0 8px;border:0;background:#06142b;color:#fff;font:700 17px Barlow,Arial,sans-serif;text-align:center}
 #cup::backdrop{background:rgba(10,36,40,.88)}#cup img{display:block;width:100%;height:auto}#cup a{display:inline-block;padding:12px;color:#fff}
 #cup button{display:block;width:48px;height:48px;margin-left:auto;border:0;background:none;color:#fff;font:700 34px/1 Barlow,Arial,sans-serif;cursor:pointer}
+#ny{box-sizing:border-box;width:min(620px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:20px clamp(20px,5vw,36px) 28px;border:0;background:#eef2ee;color:#0a2428;font:18px/1.45 Barlow,Arial,sans-serif;overflow:auto}
+#ny::backdrop{background:rgba(10,36,40,.88)}
+#ny header{display:flex;align-items:center;justify-content:space-between}#ny h2{margin:0;font-size:44px}
+#ny button{width:48px;height:48px;margin-right:-12px;border:0;background:none;color:#0a2428;font:700 34px/1 Barlow,Arial,sans-serif;cursor:pointer}
+#ny dl{margin:10px 0 0}#ny dt{margin-top:14px;font-weight:700}#ny dd{margin:0}
+#ny .hit{display:inline-flex;align-items:center;min-height:52px;margin:22px 20px 0 0;padding:0 26px;background:#ff6a2b;font-weight:700;text-decoration:none}#ny .hit:hover{color:#0a2428}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -75,7 +81,7 @@ html{scroll-behavior:smooth}
 <h1 style="margin: 0; padding: clamp(8px, 1.5vw, 24px) max(clamp(20px, 5vw, 64px), calc(50% - 576px)) 0; font-size: clamp(50px, 8.6vw, 136px); line-height: 1.04"><span style="display: block; white-space: nowrap">Triathlon och</span><span style="display: block"><span style="white-space: nowrap">swimrun</span> <span style="white-space: nowrap">på Jogersö</span></span></h1>
 </div>
 <div style="position: relative; margin-top: auto; padding: 24px max(clamp(20px, 5vw, 64px), calc(50% - 576px)) clamp(28px, 3.4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 36px">
-<a href="#onsdagar" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; background: #ff6a2b; color: #0a2428; font-weight: 700; font-size: 19px; text-decoration: none">Kom och prova</a>
+<a href="#onsdagar" data-ny style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; background: #ff6a2b; color: #0a2428; font-weight: 700; font-size: 19px; text-decoration: none">Kom och prova</a>
 <p style="margin: 0; max-width: 460px; font-size: 20px; line-height: 1.4">Öppna träningstävlingar varje onsdag hela sommaren. Alla nivåer är välkomna.</p>
 </div>
 </div>
@@ -110,7 +116,7 @@ html{scroll-behavior:smooth}
 </div>
 
 <div style="margin-top: clamp(36px, 5vw, 60px); display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px 48px">
-<div><div style="font-weight: 700; font-size: 20px">Samling</div><div>Jogersö, vid parkeringen mot stranden.</div></div>
+<div><div style="font-weight: 700; font-size: 20px">Samling</div><div>Växlingsområdet på Jogersö, intill parkeringen mot stranden. <a href="mailto:slk.triathlon@gmail.com" data-ny style="font-weight: 700">Första gången?</a></div></div>
 <div><div style="font-weight: 700; font-size: 20px">Senaste nytt</div><div>Ändringar och påminnelser finns på <a href="https://www.instagram.com/slk.triathlon">Instagram</a> och i <a href="https://www.facebook.com/share/g/1HgyJA2GtC/">Facebookgruppen</a>.</div></div>
 </div>
 </section>
@@ -200,6 +206,18 @@ html{scroll-behavior:smooth}
 </div>
 </footer>
 </div>
+<dialog id="ny" aria-labelledby="ny-namn">
+<header><h2 id="ny-namn">Första gången?</h2><button type="button" aria-label="Stäng">×</button></header>
+<dl>
+<dt>Vad kostar det?</dt><dd>Gratis, även om du inte är medlem.</dd>
+<dt>Behöver jag anmäla mig?</dt><dd>Nej, men <a href="mailto:slk.triathlon@gmail.com">mejla gärna</a> innan. Starten går klockan 18, så kom i god tid.</dd>
+<dt>Vad tar jag med?</dt><dd>Badkläder, cykel, hjälm och löparskor. Vilken cykel som helst duger, men hjälm är ett krav.</dd>
+<dt>Måste jag ha våtdräkt?</dt><dd>Ja, om du är osäker simmare. Annars är det frivilligt, men vi rekommenderar det när vattnet är kallt.</dd>
+<dt>Vilken distans väljer jag?</dt><dd>Börja med supersprint, den är kortast: 375 m sim, 10 km cykel och 2,5&nbsp;km löp.</dd>
+<dt>När kör ni?</dt><dd>Onsdagar från omkring midsommar till början av september. Vädret styr, så kolla <a href="https://www.instagram.com/slk.triathlon">Instagram</a> innan du åker.</dd>
+</dl>
+<a class="hit" href="https://www.google.com/maps/search/?api=1&amp;query=58.66709,17.05455">Hitta hit</a><a href="mailto:slk.triathlon@gmail.com">Fråga oss</a>
+</dialog>
 <dialog id="cup" aria-label="Swimrun Sprint Cup 2027">
 <button type="button" aria-label="Stäng">×</button>
 <img loading="lazy" src="bilder/sprintcup-2027.jpg" width="574" height="516" alt="Swimrun Sprint Cup 2027: Västerås Swimrun 30/5, EX Runmarö 6/6, Blekinge Oak &amp; Islands 3/7, Femöre Swimrun 4/7, Husarö Swimrun 11/7, Kalmar Swimrun 17/7, Amfibiemannen 24/7, Ångaloppet 7/8, Umeälven Swimrun 14/8, Finnhamn Swimrun 14/8, Immeln Swimrun 14/8, Torekov Swimrun 21/8, Skatås Sjöar 28/8, Halmstad Swimrun 4/9, EX Ingarö 12/9">
@@ -260,6 +278,15 @@ html{scroll-behavior:smooth}
 </div>
 </dialog>
 <script>
+(function () {
+  var ny = document.getElementById('ny');
+  if (!ny.showModal) return;
+  document.querySelectorAll('[data-ny]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); ny.showModal(); });
+  });
+  ny.querySelector('button').onclick = function () { ny.close(); };
+  ny.addEventListener('click', function (e) { if (e.target === ny) ny.close(); });
+})();
 (function () {
   var cup = document.getElementById('cup');
   if (!cup.showModal) return; // äldre webbläsare följer länken till bilden
