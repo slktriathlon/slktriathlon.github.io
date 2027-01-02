@@ -57,6 +57,9 @@ h1,h2,h3,.tal{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;fon
 details.mer{margin-top:18px;max-width:540px}details.mer summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer;list-style:none}details.mer summary span{text-decoration:underline;text-underline-offset:4px}
 details.mer summary::-webkit-details-marker{display:none}details.mer summary::after{content:'+';font-size:26px;line-height:1}details.mer[open] summary::after{content:'−'}
 details.mer summary:focus-visible{outline:3px solid #ff6a2b;outline-offset:3px}
+#insta{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;color:#fff;font-weight:700;font-size:clamp(14px,1.5vw,18px);line-height:1;text-decoration:none}
+#insta span{display:flex;align-items:center;gap:.5em;margin:0 clamp(10px,1.4vw,20px) clamp(10px,1.4vw,20px) 0;padding:.65em .8em;background:rgba(10,36,40,.88);transition:background .15s}#insta:hover span{background:#ff6a2b;color:#0a2428}
+#insta svg{width:.75em;height:.75em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#insta:focus-visible{outline-offset:-3px}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -124,10 +127,11 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #eef2ee">
+<div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #eef2ee">
 <img loading="lazy" src="bilder/sim.jpg" alt="Simmare med röd mössa rusar ut i vattnet så att det stänker" style="display: block; width: 100%; height: clamp(150px, 32vw, 440px); object-fit: cover; object-position: 50% 58%">
 <img loading="lazy" src="bilder/cykel.jpg" alt="Triathlet i tempoställning på cykel genom skogen" style="display: block; width: 100%; height: clamp(150px, 32vw, 440px); object-fit: cover; object-position: 50% 32%">
 <img loading="lazy" src="bilder/lop-hejarklack.jpg" alt="Löpare gör high five med ett barn i röd jacka" style="display: block; width: 100%; height: clamp(150px, 32vw, 440px); object-fit: cover; object-position: 50% 25%">
+<a id="insta" href="https://www.instagram.com/slk.triathlon" aria-label="Fler bilder på Instagram, @slk.triathlon"><span>@slk.triathlon<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg></span></a>
 </div>
 
 <section id="vinter" style="position: relative; background: #2b6f6c; color: #ffffff; overflow: hidden">
