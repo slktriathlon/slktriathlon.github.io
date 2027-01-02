@@ -1,5 +1,7 @@
 # SLK Oxelösund – hemsida
 
+**Ska du hjälpa till?** Läs [AGENTS.md](AGENTS.md) först, och låt ditt AI-verktyg göra det också.
+
 En enda sida, `index.html`, utan byggsteg eller beroenden. Bilder ligger i `bilder/` och typsnitt i `typsnitt/`.
 
 - Resultatsidan ligger i `resultat/` och hämtar resultaten från klubbens kalkylark. Skriptets adress står i `resultat/config.js`. Skriptet självt och tidtagningsappen finns i projektet Tidtagen (perehall/tidtagen).
