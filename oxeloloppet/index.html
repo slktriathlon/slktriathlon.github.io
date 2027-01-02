@@ -114,6 +114,10 @@ footer>div{display:flex;align-items:center;gap:14px}footer img{width:60px;height
 #dra::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--rod)}#dra::-moz-range-track{background:none}
 @media(max-width:640px){.val .knapp{text-wrap:balance;padding-block:8px}nav{gap:0 8px;font-size:clamp(13px,3.6vw,14px)}}
 @media(max-width:370px){h1{font-size:11.2vw}h2{font-size:8.4vw}.toppar{font-size:11px}.toppar span:last-child{margin-left:6px}}
+.slinga{position:relative;height:64px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22288%22%20height%3D%2264%22%3E%3Cpath%20d%3D%22M0%205Q144.0%2065%20288%205%22%20fill%3D%22none%22%20stroke%3D%22%230c1f54%22%20stroke-width%3D%222.5%22/%3E%3Cpath%20d%3D%22M24%2014.2v5%22%20stroke%3D%22%230c1f54%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2226.2%22%20r%3D%2213%22%20fill%3D%22%23ffd147%22%20opacity%3D%22.25%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2226.2%22%20r%3D%227%22%20fill%3D%22%23ffd147%22/%3E%3Cpath%20d%3D%22M72%2027.5v5%22%20stroke%3D%22%230c1f54%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2239.5%22%20r%3D%2213%22%20fill%3D%22%23fff%22%20opacity%3D%22.25%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2239.5%22%20r%3D%227%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M120%2034.2v5%22%20stroke%3D%22%230c1f54%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2246.2%22%20r%3D%2213%22%20fill%3D%22%23ffd147%22%20opacity%3D%22.25%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2246.2%22%20r%3D%227%22%20fill%3D%22%23ffd147%22/%3E%3Cpath%20d%3D%22M168%2034.2v5%22%20stroke%3D%22%230c1f54%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%22168%22%20cy%3D%2246.2%22%20r%3D%2213%22%20fill%3D%22%23fff%22%20opacity%3D%22.25%22/%3E%3Ccircle%20cx%3D%22168%22%20cy%3D%2246.2%22%20r%3D%227%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M216%2027.5v5%22%20stroke%3D%22%230c1f54%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%22216%22%20cy%3D%2239.5%22%20r%3D%2213%22%20fill%3D%22%23ffd147%22%20opacity%3D%22.25%22/%3E%3Ccircle%20cx%3D%22216%22%20cy%3D%2239.5%22%20r%3D%227%22%20fill%3D%22%23ffd147%22/%3E%3Cpath%20d%3D%22M264%2014.2v5%22%20stroke%3D%22%230c1f54%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%22264%22%20cy%3D%2226.2%22%20r%3D%2213%22%20fill%3D%22%23fff%22%20opacity%3D%22.25%22/%3E%3Ccircle%20cx%3D%22264%22%20cy%3D%2226.2%22%20r%3D%227%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E") 50% 0 repeat-x}
+.slinga+.scen{padding-top:20px}.scen .lofte{margin:16px 0 0;font-size:clamp(25px,2.75vw,37px);line-height:1.12;font-weight:800;font-stretch:112%;letter-spacing:-.01em;text-wrap:balance}.scen .lofte+p{margin-top:14px}
+@media(min-width:861px){.slinga+.scen{min-height:clamp(690px,60vw,850px)}}
+@media(max-width:640px){.slinga{height:54px;background-size:243px 54px}.slinga+.scen{padding-top:8px}}
 </style>
 </head>
 <body>
@@ -141,9 +145,11 @@ footer>div{display:flex;align-items:center;gap:14px}footer img{width:60px;height
 </svg>
 <header><a href="https://slktriathlon.se/"><img src="bilder/klubbmarke.png" alt="">SLK Oxelösund</a>
 <nav aria-label="Huvudmeny"><a href="#distanser">Distanser</a><a href="#banan">Banan</a><a href="#loppdagen">Loppdagen</a><a href="#historien">Historien</a><a href="#var-med">Var med</a></nav></header>
+<div class="slinga" aria-hidden="true"></div>
 <div class="scen">
 <div><h1>Oxelöloppet</h1>
-<p>Sedan 1980 har Oxelösund samlats för att springa. Fredag 27 augusti 2027 är det dags för 40:e gången, som en del av Skärgårdsfesten Oxelösund.</p>
+<p class="lofte">Spring vid havet. Stanna på festen.</p>
+<p>Fredag 27 augusti 2027 springer vi det 40:e Oxelöloppet, som en del av Skärgårdsfesten i Oxelösund.</p>
 <div class="val"><a class="knapp" href="mailto:slk.triathlon@gmail.com?subject=S%C3%A4g%20till%20n%C3%A4r%20anm%C3%A4lan%20%C3%B6ppnar&amp;body=Hej%21%20H%C3%B6r%20av%20er%20n%C3%A4r%20anm%C3%A4lan%20till%20Oxel%C3%B6loppet%202027%20%C3%B6ppnar.%0A%0AJag%20%C3%A4r%20nyfiken%20p%C3%A5%20%2810%20km%2C%205%20km%2C%20ungdom%20eller%20knatte%29%3A%20">Säg till när anmälan öppnar</a><a class="knapp linje" href="#banan">Spring banan här</a></div></div>
 <div class="lapp"><svg viewBox="0 0 450 400" role="img" aria-label="Nummerlapp med nummer 40, det fyrtionde Oxelöloppet. 27 augusti 2027.">
 <rect width="450" height="400" rx="10" fill="#fff"/><path fill="#132f78" d="M0 10A10 10 0 0 1 10 0h430a10 10 0 0 1 10 10v76H0z"/><path fill="#dc3226" d="M0 322h450v68a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z"/>
@@ -180,7 +186,7 @@ footer>div{display:flex;align-items:center;gap:14px}footer img{width:60px;height
 </div></section>
 
 <section class="b dag" id="loppdagen">
-<div><h2>En kväll på Skärgårdsfesten</h2><p style="margin-top:16px">Oxelöloppet är en del av Skärgårdsfesten Oxelösund. Spring först och stanna kvar på festen sedan.</p>
+<div><h2>Först loppet, sedan festen</h2><p style="margin-top:16px">Oxelöloppet är en del av Skärgårdsfesten i Oxelösund. Ta med familjen, kompisarna eller jobbet. Den som inte springer kan heja, och sedan stannar ni kvar tillsammans. Festens program kommer.</p>
 <ol class="tid"><li><b>När</b><span>Fredag 27 augusti 2027, preliminärt datum</span></li><li><b>Start</b><span>Loppen planeras starta mellan klockan 17 och 19. Tid för varje lopp kommer.</span></li><li><b>Plats</b><span>Start och mål i Badhusviken. Exakt plats kommer. <a href="#hitta">Hitta hit</a></span></li></ol></div>
 <div><h2>Bra att veta</h2><div style="margin-top:26px">
 <details open><summary>Hur anmäler jag mig?</summary><p>Anmälan är inte öppen än. <a href="mailto:slk.triathlon@gmail.com?subject=S%C3%A4g%20till%20n%C3%A4r%20anm%C3%A4lan%20%C3%B6ppnar&amp;body=Hej%21%20H%C3%B6r%20av%20er%20n%C3%A4r%20anm%C3%A4lan%20till%20Oxel%C3%B6loppet%202027%20%C3%B6ppnar.%0A%0AJag%20%C3%A4r%20nyfiken%20p%C3%A5%20%2810%20km%2C%205%20km%2C%20ungdom%20eller%20knatte%29%3A%20">Mejla SLK</a> på slk.triathlon@gmail.com om du vill ha besked när den öppnar.</p></details>
